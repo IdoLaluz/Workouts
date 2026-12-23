@@ -4,58 +4,86 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>אימוני כושר</title>
-<meta name="description" content="ארבעה אימונים בשבוע: מה עושים עכשיו, סטים, משקלים, מנוחות ולוח שנה.">
+<meta name="description" content="ארבעה אימונים בשבוע: תרגיל אחרי תרגיל, סטים, משקלים, מנוחות והתקדמות.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0e2b23">
+<meta name="theme-color" content="#07080d">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="אימונים">
-<link rel="apple-touch-icon" href="icon-180.png?v=233eb96c">
-<link rel="icon" type="image/png" href="icon-192.png?v=233eb96c">
-<link rel="manifest" href="manifest.webmanifest?v=233eb96c">
-<link rel="preload" href="fonts/noto-sans-hebrew-hebrew-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=233eb96c">
+<link rel="apple-touch-icon" href="icon-180.png?v=cd1236a1">
+<link rel="icon" type="image/png" href="icon-192.png?v=cd1236a1">
+<link rel="manifest" href="manifest.webmanifest?v=cd1236a1">
+<link rel="preload" href="fonts/rubik-hebrew-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=cd1236a1">
 </head>
 <body>
-<nav class="tabs" aria-label="ראשי"><a href="#day">אימון</a><a href="#cal">לוח שנה</a><a href="#backup">גיבוי</a></nav>
+<div class="bg" aria-hidden="true"><i class="warm"></i><i class="cool"></i></div>
 
-<div id="v-day">
-<header class="head">
-<div class="disc" id="disc" aria-hidden="true"></div>
-<div class="who"><p id="kick"></p><h1 id="ttl"></h1><p id="lead"></p></div>
-<label class="swap"><span>החלפה</span><select id="sel" aria-label="איזה אימון עשיתי ביום הזה"></select></label>
-</header>
-<button id="toToday" hidden>חזרה להיום</button>
-<div class="laps" id="laps"></div>
-<main id="m"><section id="now" class="now"></section><div id="queue"></div></main>
-</div>
+<main id="v-home" hidden>
+<header class="top"><div><p id="kick"></p><h1 id="ttl"></h1></div><div class="chip gl" id="streak"></div></header>
+<button id="toToday" class="gl" hidden>חזרה להיום</button>
+<section class="hero" id="hero"><canvas id="rb" aria-hidden="true"></canvas><canvas id="body" role="img"></canvas><canvas id="rf" aria-hidden="true"></canvas>
+<div class="stat gl a"><small><u style="--c:#ff8a5c"></u>אימונים</small><b id="n1"></b></div>
+<div class="stat gl b"><small><u style="--c:#4ff0cb"></u>סטים</small><b id="n2"></b></div>
+<div class="stat gl c"><small><u style="--c:#8aa2ff"></u>קארדיו</small><b id="n3"></b></div></section>
+<button class="cta" id="begin"></button>
+<p class="sub" id="lead"></p>
+<button class="card gl" id="trend"></button>
+<label class="swap card gl"><span>איזה אימון ביום הזה</span><select id="sel" aria-label="איזה אימון ביום הזה"></select></label>
+</main>
 
-<div id="v-cal" hidden><main>
-<div class="mon"><button id="prev" aria-label="חודש קודם">→</button><h1 id="mon"></h1><button id="next" aria-label="חודש הבא">←</button></div>
-<div class="grid" id="grid"></div>
-<ul class="legend"><li><i class="k part"></i>כמה הושלם</li><li><i class="k tod"></i>היום</li><li><i class="k mv"></i>שונה מהתוכנית</li></ul>
+<main id="v-go" hidden>
+<div class="bar"><button class="rnd gl" id="back" aria-label="חזרה למסך הבית"><svg class="ic"><use href="#i-back"/></svg></button><div class="segs" id="segs" aria-hidden="true"></div><button class="chip gl" id="clock" aria-label="מנוחה"><svg class="ic"><use href="#i-clock"/></svg><bdi id="ck"></bdi></button></div>
+<div id="now"></div>
+</main>
+
+<main id="v-list" hidden><header class="top"><div><p id="lkick"></p><h1 id="lttl"></h1></div></header><div id="queue"></div></main>
+
+<main id="v-prog" hidden><header class="top"><div><h1>התקדמות</h1></div></header><div id="prog"></div></main>
+
+<main id="v-cal" hidden>
+<header class="top"><button class="rnd gl" id="prev" aria-label="חודש קודם"><svg class="ic"><use href="#i-back"/></svg></button><h1 id="mon"></h1><button class="rnd gl" id="next" aria-label="חודש הבא"><svg class="ic fl"><use href="#i-back"/></svg></button></header>
+<div class="grid gl" id="grid"></div>
+<ul class="legend"><li><i class="k pt"></i>כמה הושלם</li><li><i class="k tod"></i>היום</li><li><i class="k mv"></i>שונה מהתוכנית</li></ul>
 <h2>אימונים שעשית</h2>
 <div id="hist"></div>
-</main></div>
+</main>
 
-<div id="v-backup" hidden><main>
-<h1>גיבוי</h1>
-<p class="intro">הסימונים והמשקלים נשמרים רק במכשיר הזה. קובץ גיבוי שומר עליהם אם הדפדפן מתנקה או כשעוברים לטלפון אחר.</p>
-<section class="box"><h2>שמירת גיבוי</h2><p id="binfo"></p><button class="main" id="exp">שמירה לקובץ</button></section>
-<section class="box"><h2>טעינת גיבוי</h2><p>הקובץ מתווסף למה שכבר יש כאן. אם אותו אימון קיים בשני המקומות, נשארת הגרסה החדשה יותר.</p><button id="imp">בחירת קובץ</button><input type="file" id="file" accept=".json,application/json,text/plain" hidden></section>
+<main id="v-backup" hidden>
+<header class="top"><div><h1>גיבוי</h1></div></header>
+<p class="sub">הסימונים והמשקלים נשמרים רק במכשיר הזה. קובץ גיבוי שומר עליהם אם הדפדפן מתנקה או כשעוברים לטלפון אחר.</p>
+<section class="card gl"><h2>שמירת גיבוי</h2><p id="binfo"></p><button class="cta" id="exp">שמירה לקובץ</button></section>
+<section class="card gl"><h2>טעינת גיבוי</h2><p>הקובץ מתווסף למה שכבר יש כאן. אם אותו אימון קיים בשני המקומות, נשארת הגרסה החדשה יותר.</p><button class="btn gl" id="imp">בחירת קובץ</button><input type="file" id="file" accept=".json,application/json,text/plain" hidden></section>
 <p class="msg" id="msg" role="status"></p>
-<section class="box"><h2>אייקון במסך הבית</h2><p>ב-Safari: כפתור השיתוף, ואז "הוספה למסך הבית". לאפליקציה במסך הבית יש שמירה נפרדת מזו של Safari, אז כדאי להתאמן תמיד מאותו מקום ולטעון את הגיבוי שם.</p></section>
-</main></div>
+<section class="card gl"><h2>אייקון במסך הבית</h2><p>ב-Safari: כפתור השיתוף, ואז "הוספה למסך הבית". לאפליקציה במסך הבית יש שמירה נפרדת מזו של Safari, אז כדאי להתאמן תמיד מאותו מקום ולטעון את הגיבוי שם.</p></section>
+</main>
 
-<div class="dock" id="dock">
-<div class="burn"><i id="burn"></i></div>
-<div class="rest" id="timer"><div class="clock"><span id="tl">מנוחה</span><b id="tv" dir="ltr">0:00</b></div>
-<div class="tb"><button data-t="45" aria-label="מנוחה 45 שניות">45</button><button data-t="60" aria-label="מנוחה 60 שניות">60</button><button data-t="90" aria-label="מנוחה 90 שניות">90</button><button id="more" hidden>+15 שנ׳</button><button id="stop" hidden>סיום מנוחה</button></div></div>
-<button class="main" id="go"></button>
-</div>
+<section id="rest" role="dialog" aria-label="מנוחה" hidden>
+<div class="bar"><button class="rnd gl" id="mini" aria-label="חזרה לתרגיל"><svg class="ic"><use href="#i-back"/></svg></button><p id="tl"></p><span class="rnd"></span></div>
+<h2 id="rt"></h2>
+<div class="dial"><canvas id="dial" aria-hidden="true"></canvas><div><b id="tv" dir="ltr"></b><span id="of"></span></div></div>
+<div class="two"><button class="btn gl" id="more"><span><bdi>+15</bdi> שניות</span></button><button class="btn gl" id="stop">אני מוכן</button></div>
+<div class="nx gl"><canvas id="nxf" aria-hidden="true"></canvas><div><small id="nxk"></small><b id="nxt"></b><span id="nxs"></span></div></div>
+</section>
+
+<dialog id="tip"><div class="gl"><h2 id="tipt"></h2><p class="en" dir="ltr" id="tipe"></p><dl id="tipd"></dl><button class="btn gl" id="tipx">סגירה</button></div></dialog>
+
+<nav class="tab gl" aria-label="ראשי"><a href="#home"><svg class="ic"><use href="#i-home"/></svg>היום</a><a href="#list"><svg class="ic"><use href="#i-bar"/></svg>תרגילים</a><a href="#prog"><svg class="ic"><use href="#i-chart"/></svg>התקדמות</a><a href="#cal"><svg class="ic"><use href="#i-cal"/></svg>לוח</a></nav>
 <p class="sr" id="say" role="status"></p>
-<script src="data.js?v=233eb96c"></script>
-<script src="app.js?v=233eb96c"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.500 12 5l8 6.500V19a1.500 1.500 0 0 1-1.500 1.500H15v-5.500H9v5.500H5.500A1.500 1.500 0 0 1 4 19z"/></symbol>
+<symbol id="i-bar" viewBox="0 0 24 24"><path d="M3 12h2M19 12h2M8.500 12h7M5 8.500v7M8.500 6v12M15.500 6v12M19 8.500v7"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19.500h16M5.500 15l4-4.500 3.500 2.500 6-7.500M19 9.500v-4h-4"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5.500" width="16" height="14.500" rx="3"/><path d="M4 10h16M8.500 3.500v4M15.500 3.500v4"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.600 5 5.300 5 10.200A5 5 0 0 1 12 18.500a5 5 0 0 1-5-5.100c0-2 .9-3.300 2.100-4.400.2 1.500.9 2.300 1.700 2.600C10.300 8.600 10.700 5.200 12 3z"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 7.500V12l3 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5.500 12.500 4.500 4.500 9-10"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.500"/><path d="M12 11.200v5M12 7.800v.1"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M4 7h11M4 12h11M4 17h11M19 7h.1M19 12h.1M19 17h.1"/></symbol>
+</svg>
+<script src="data.js?v=cd1236a1"></script>
+<script src="app.js?v=cd1236a1"></script>
 </body>
 </html>

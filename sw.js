@@ -1,6 +1,6 @@
 // Pages come from the network first, so a new version shows at once; the cache is only for no signal.
 // Assets carry ?v= in their address, so a cached one is never out of date.
-const C="workouts.24d0ff61",FILES=["./", "site.css?v=24d0ff61", "data.js?v=24d0ff61", "app.js?v=24d0ff61", "manifest.webmanifest?v=24d0ff61", "icon-180.png?v=24d0ff61", "icon-192.png?v=24d0ff61", "fonts/frank-ruhl-libre-hebrew-wght-normal.woff2", "fonts/frank-ruhl-libre-latin-wght-normal.woff2", "fonts/heebo-hebrew-wght-normal.woff2", "fonts/heebo-latin-wght-normal.woff2"];
+const C="workouts.233eb96c",FILES=["./", "site.css?v=233eb96c", "data.js?v=233eb96c", "app.js?v=233eb96c", "manifest.webmanifest?v=233eb96c", "icon-180.png?v=233eb96c", "icon-192.png?v=233eb96c", "fonts/noto-sans-hebrew-hebrew-wdth-normal.woff2", "fonts/noto-sans-hebrew-latin-wdth-normal.woff2"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("workouts.")&&n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{

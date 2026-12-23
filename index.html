@@ -4,54 +4,58 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>אימוני כושר</title>
-<meta name="description" content="ארבעה אימונים בשבוע: לוח שנה, סימון סטים, משקלים ואיור לכל תרגיל.">
+<meta name="description" content="ארבעה אימונים בשבוע: מה עושים עכשיו, סטים, משקלים, מנוחות ולוח שנה.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f2ece2">
+<meta name="theme-color" content="#0e2b23">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="אימונים">
-<link rel="apple-touch-icon" href="icon-180.png?v=24d0ff61">
-<link rel="icon" type="image/png" href="icon-192.png?v=24d0ff61">
-<link rel="manifest" href="manifest.webmanifest?v=24d0ff61">
-<link rel="stylesheet" href="site.css?v=24d0ff61">
+<link rel="apple-touch-icon" href="icon-180.png?v=233eb96c">
+<link rel="icon" type="image/png" href="icon-192.png?v=233eb96c">
+<link rel="manifest" href="manifest.webmanifest?v=233eb96c">
+<link rel="preload" href="fonts/noto-sans-hebrew-hebrew-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=233eb96c">
 </head>
 <body>
-<div class="w"><nav class="topnav" aria-label="ראשי"><a href="#day">אימון</a><a href="#cal">לוח שנה</a><a href="#backup">גיבוי</a></nav></div>
+<nav class="tabs" aria-label="ראשי"><a href="#day">אימון</a><a href="#cal">לוח שנה</a><a href="#backup">גיבוי</a></nav>
 
 <div id="v-day">
-<div class="w"><header>
-<div class="kick" id="kick"></div>
-<h1 id="ttl"></h1>
-<p class="lead" id="lead"></p>
-<div class="pick"><label for="sel">איזה אימון עשיתי ביום הזה</label><select id="sel"></select></div>
+<header class="head">
+<div class="disc" id="disc" aria-hidden="true"></div>
+<div class="who"><p id="kick"></p><h1 id="ttl"></h1><p id="lead"></p></div>
+<label class="swap"><span>החלפה</span><select id="sel" aria-label="איזה אימון עשיתי ביום הזה"></select></label>
+</header>
 <button id="toToday" hidden>חזרה להיום</button>
-</header></div>
-<div class="prog" id="prog"><div class="w"><div class="track"><i id="pb"></i></div><b id="pct"></b></div></div>
-<main class="w" id="m"></main>
+<div class="laps" id="laps"></div>
+<main id="m"><section id="now" class="now"></section><div id="queue"></div></main>
 </div>
 
-<div id="v-cal" hidden><main class="w">
-<header><div class="kick">לוח שנה</div>
-<div class="mon"><button id="prev" aria-label="חודש קודם">→</button><h1 id="mon"></h1><button id="next" aria-label="חודש הבא">←</button></div></header>
+<div id="v-cal" hidden><main>
+<div class="mon"><button id="prev" aria-label="חודש קודם">→</button><h1 id="mon"></h1><button id="next" aria-label="חודש הבא">←</button></div>
 <div class="grid" id="grid"></div>
-<ul class="legend"><li><i class="k full"></i>הושלם</li><li><i class="k part"></i>התחלת</li><li><i class="k mv"></i>שונה מהתוכנית</li></ul>
+<ul class="legend"><li><i class="k part"></i>כמה הושלם</li><li><i class="k tod"></i>היום</li><li><i class="k mv"></i>שונה מהתוכנית</li></ul>
 <h2>אימונים שעשית</h2>
 <div id="hist"></div>
 </main></div>
 
-<div id="v-backup" hidden><main class="w">
-<header><div class="kick">גיבוי</div><h1>הנתונים שלך</h1>
-<p class="lead">הסימונים והמשקלים נשמרים רק במכשיר הזה. קובץ גיבוי שומר עליהם אם הדפדפן מתנקה או כשעוברים לטלפון אחר.</p></header>
-<div class="box"><h2>שמירת גיבוי</h2><p id="binfo"></p><button class="on" id="exp">שמירה לקובץ</button></div>
-<div class="box"><h2>טעינת גיבוי</h2><p>הקובץ מתווסף למה שכבר יש כאן. אם אותו אימון קיים בשני המקומות, נשארת הגרסה החדשה יותר.</p><button id="imp">בחירת קובץ</button><input type="file" id="file" accept=".json,application/json,text/plain" hidden></div>
+<div id="v-backup" hidden><main>
+<h1>גיבוי</h1>
+<p class="intro">הסימונים והמשקלים נשמרים רק במכשיר הזה. קובץ גיבוי שומר עליהם אם הדפדפן מתנקה או כשעוברים לטלפון אחר.</p>
+<section class="box"><h2>שמירת גיבוי</h2><p id="binfo"></p><button class="main" id="exp">שמירה לקובץ</button></section>
+<section class="box"><h2>טעינת גיבוי</h2><p>הקובץ מתווסף למה שכבר יש כאן. אם אותו אימון קיים בשני המקומות, נשארת הגרסה החדשה יותר.</p><button id="imp">בחירת קובץ</button><input type="file" id="file" accept=".json,application/json,text/plain" hidden></section>
 <p class="msg" id="msg" role="status"></p>
-<div class="box"><h2>אייקון במסך הבית</h2><p>ב-Safari: כפתור השיתוף, ואז "הוספה למסך הבית". לאפליקציה במסך הבית יש שמירה נפרדת מזו של Safari, אז כדאי להתאמן תמיד מאותו מקום ולטעון את הגיבוי שם.</p></div>
+<section class="box"><h2>אייקון במסך הבית</h2><p>ב-Safari: כפתור השיתוף, ואז "הוספה למסך הבית". לאפליקציה במסך הבית יש שמירה נפרדת מזו של Safari, אז כדאי להתאמן תמיד מאותו מקום ולטעון את הגיבוי שם.</p></section>
 </main></div>
 
-<div id="timer"><div class="w"><div><span id="tl">מנוחה</span><b id="tv">0:00</b></div>
-<div class="tb"><button data-t="45" aria-label="מנוחה 45 שניות">45״</button><button data-t="60" aria-label="מנוחה 60 שניות">60״</button><button data-t="90" aria-label="מנוחה 90 שניות">90״</button><button id="stop" hidden>עצירה</button></div></div></div>
-<script src="data.js?v=24d0ff61"></script>
-<script src="app.js?v=24d0ff61"></script>
+<div class="dock" id="dock">
+<div class="burn"><i id="burn"></i></div>
+<div class="rest" id="timer"><div class="clock"><span id="tl">מנוחה</span><b id="tv" dir="ltr">0:00</b></div>
+<div class="tb"><button data-t="45" aria-label="מנוחה 45 שניות">45</button><button data-t="60" aria-label="מנוחה 60 שניות">60</button><button data-t="90" aria-label="מנוחה 90 שניות">90</button><button id="more" hidden>+15 שנ׳</button><button id="stop" hidden>סיום מנוחה</button></div></div>
+<button class="main" id="go"></button>
+</div>
+<p class="sr" id="say" role="status"></p>
+<script src="data.js?v=233eb96c"></script>
+<script src="app.js?v=233eb96c"></script>
 </body>
 </html>

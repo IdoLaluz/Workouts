@@ -1,7 +1,7 @@
 // Pages come from the network first, so a new version shows at once; the cache is only for no signal.
 // Assets carry ?v= in their address, so a cached one is never out of date.
 // Figures have a cache of their own: their addresses carry a hash too, so a new version keeps the ones it already has.
-const F="workouts.fig",C="workouts.cd1236a1",FILES=["./", "site.css?v=cd1236a1", "data.js?v=cd1236a1", "app.js?v=cd1236a1", "manifest.webmanifest?v=cd1236a1", "icon-180.png?v=cd1236a1", "icon-192.png?v=cd1236a1", "fonts/rubik-hebrew-wght-normal.woff2", "fonts/rubik-latin-wght-normal.woff2", "body.webp?h=6d8f67a8", "thumbs.webp?h=6882f3c3"];
+const F="workouts.fig",C="workouts.bb903d33",FILES=["./", "site.css?v=bb903d33", "data.js?v=bb903d33", "app.js?v=bb903d33", "manifest.webmanifest?v=bb903d33", "icon-180.png?v=bb903d33", "icon-192.png?v=bb903d33", "fonts/rubik-hebrew-wght-normal.woff2", "fonts/rubik-latin-wght-normal.woff2", "body.webp?h=6d8f67a8", "thumbs.webp?h=1bed6050"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES.map(f=>new Request(f,{cache:"reload"})))).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith("workouts.")&&n!==C&&n!==F).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
